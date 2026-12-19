@@ -5,7 +5,7 @@ import { animate, style, transition, trigger } from '@angular/animations';
 import { CONFIG_MAPA, NEGOCIOS_CLIENTES, NegocioCliente } from '../../data/negocios-clientes';
 
 /**
- * Sección "Nuestros clientes": mapa claro (Leaflet + CARTO Positron)
+ * Sección "Nuestros clientes": mapa claro (Leaflet + OpenStreetMap)
  * con los negocios definidos en src/app/data/negocios-clientes.ts.
  * Leaflet se carga solo cuando la sección se acerca a la pantalla.
  */
@@ -153,10 +153,12 @@ export class MapaClientesComponent implements AfterViewInit, OnDestroy {
         wheelPxPerZoomLevel: 120,
         attributionControl: true,
       });
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
+      // Teselas de OpenStreetMap (sin clave). El estilo claro y suave se
+      // consigue con un filtro CSS sobre las teselas (.mc-tiles).
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+        className: 'mc-tiles',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
       }).addTo(this.mapa);
       this.mapa.attributionControl.setPrefix(false);
 
