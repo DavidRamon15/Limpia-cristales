@@ -1,0 +1,107 @@
+<section class="mc" aria-labelledby="mc-titulo">
+  <div class="mc-glow" aria-hidden="true"></div>
+
+  <div class="mc-wrap">
+    <!-- Cabecera -->
+    <div class="mc-head">
+      <div class="mc-head-text">
+        <span class="mc-eyebrow">Nuestros clientes</span>
+        <h2 id="mc-titulo" class="mc-title">Negocios de Almería que ya brillan con nosotros</h2>
+        <p class="mc-lead">Locales, oficinas y comunidades que confían en nosotros para mantener sus cristales
+          impecables. Explora el mapa y descubre nuestro trabajo.</p>
+      </div>
+      <div class="mc-filtros" role="group" aria-label="Filtrar negocios por tipo">
+        <button type="button" *ngFor="let f of filtros" class="mc-chip" [class.on]="f === filtro"
+          [attr.aria-pressed]="f === filtro" (click)="filtrar(f)">{{ etiquetas[f] || f }}</button>
+      </div>
+    </div>
+
+    <!-- Mapa + ficha -->
+    <div class="mc-stage">
+      <div class="mc-map-frame">
+        <div #mapa class="mc-map" role="region" aria-label="Mapa de negocios clientes en Almería"></div>
+        <div class="mc-map-light" aria-hidden="true"></div>
+        <div class="mc-zoom">
+          <button type="button" aria-label="Acercar" (click)="zoom(1)">+</button>
+          <span></span>
+          <button type="button" aria-label="Alejar" (click)="zoom(-1)">−</button>
+        </div>
+      </div>
+
+      <article class="mc-card" *ngIf="seleccionado as n" aria-live="polite">
+        <span class="mc-handle" aria-hidden="true"></span>
+        <div class="mc-card-in" [@cambio]="n.id">
+          <div class="mc-photo" (touchstart)="toqueInicio($event)" (touchend)="toqueFin($event)">
+            <img *ngFor="let f of n.fotos; let i = index" [src]="f.src" [alt]="f.alt" [class.on]="i === foto"
+              loading="lazy" decoding="async" />
+            <div class="mc-photo-shade" aria-hidden="true"></div>
+            <span class="mc-count">{{ foto + 1 }} / {{ n.fotos.length }} fotos</span>
+            <ng-container *ngIf="n.fotos.length > 1">
+              <button type="button" class="mc-photo-nav prev" aria-label="Foto anterior" (click)="fotoSiguiente(-1)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+              <button type="button" class="mc-photo-nav next" aria-label="Foto siguiente" (click)="fotoSiguiente(1)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+            </ng-container>
+          </div>
+
+          <div class="mc-thumbs" *ngIf="n.fotos.length > 1">
+            <button type="button" *ngFor="let f of n.fotos; let i = index" [class.on]="i === foto"
+              [attr.aria-label]="'Ver foto ' + (i + 1)" (click)="verFoto(i)">
+              <img [src]="f.src" alt="" loading="lazy" />
+            </button>
+          </div>
+
+          <div class="mc-info">
+            <span class="mc-tipo">{{ n.tipo }}</span>
+            <h3>{{ n.nombre }}</h3>
+            <span class="mc-row">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              {{ n.direccion }}, Almería
+            </span>
+            <span class="mc-row mc-row-hi">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6" /></svg>
+              {{ n.servicio }}
+            </span>
+            <p>{{ n.descripcion }}</p>
+          </div>
+        </div>
+
+        <div class="mc-card-foot">
+          <div class="mc-arrows">
+            <button type="button" class="mc-round" aria-label="Negocio anterior" (click)="anterior()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button type="button" class="mc-round" aria-label="Negocio siguiente" (click)="siguiente()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+            </button>
+          </div>
+          <span class="mc-pos">{{ indice + 1 }} de {{ visibles.length }} negocios</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Carrusel -->
+    <div class="mc-strip">
+      <button type="button" class="mc-round mc-strip-btn" aria-label="Ver negocios anteriores"
+        (click)="desplazarCarrusel(-1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <div #carrusel class="mc-minis">
+        <button type="button" *ngFor="let n of visibles" class="mc-mini" [class.on]="n === seleccionado"
+          [attr.data-id]="n.id" [attr.aria-pressed]="n === seleccionado" (click)="seleccionar(n)">
+          <img [src]="n.fotos.length ? n.fotos[0].src : ''" alt="" loading="lazy" />
+          <span class="mc-mini-txt">
+            <strong>{{ n.nombre }}</strong>
+            <small>{{ n.tipo }}</small>
+          </span>
+        </button>
+      </div>
+      <button type="button" class="mc-round mc-strip-btn" aria-label="Ver más negocios"
+        (click)="desplazarCarrusel(1)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+      </button>
+    </div>
+  </div>
+</section>

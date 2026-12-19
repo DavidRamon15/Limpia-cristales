@@ -17,6 +17,7 @@ import { LimpiezaLocalComponent } from './component/limpieza-local/limpieza-loca
 import { LimpiezaCasaComponent } from './component/limpieza-casa/limpieza-casa.component';
 import { ImageModalComponent } from './component/image-modal/image-modal.component';
 import { WhatsappFloatComponent } from './shared/whatsapp-float.component';
+import { MapaClientesComponent } from './component/mapa-clientes/mapa-clientes.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,8 @@ import { WhatsappFloatComponent } from './shared/whatsapp-float.component';
     LimpiezaLocalComponent,
     LimpiezaCasaComponent,
     ImageModalComponent
-    , WhatsappFloatComponent
+    , WhatsappFloatComponent,
+    MapaClientesComponent
   ],
   imports: [
     BrowserModule,
